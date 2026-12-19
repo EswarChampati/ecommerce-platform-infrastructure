@@ -9,16 +9,16 @@ terraform.tfstate
 *.tfstate.backup
 
 # Terraform variable files (may contain sensitive values)
-*.tfvars
-*.tfvars.json
+**/*.tfvars
+**/*.tfvars.json
 
 # Terraform crash logs
 crash.log
 crash.*.log
 
 # Terraform plan files cause it have secrets 
-*.tfplan
-tfplan
+**/*.tfplan
+**/tfplan
 *.plan
 
 # Lock file - keep this committed so everyone uses consistent provider versions.

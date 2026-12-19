@@ -50,3 +50,5 @@ There may not be a backup yet because there was no previous state file.
 
 Second apply: terraform apply
 When Terraform updates the existing state, it preserves the previous state as: terraform.tfstate.backup
+
+Every input variable used in terraform.tfvars must be declared in a variable block, usually inside variables.tf.
