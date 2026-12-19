@@ -1,0 +1,37 @@
+terraform.tfstate
+# Terraform directories
+.terraform/
+**/.terraform/*
+
+# Terraform state files cause it have secrets 
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform variable files (may contain sensitive values)
+*.tfvars
+*.tfvars.json
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Terraform plan files cause it have secrets 
+*.tfplan
+tfplan
+*.plan
+
+# Lock file - keep this committed so everyone uses consistent provider versions.
+# .terraform.lock.hcl       
+
+# Sensitive local files
+.env
+.env.*
+*.pem
+*.key
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
