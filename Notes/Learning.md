@@ -52,3 +52,16 @@ Second apply: terraform apply
 When Terraform updates the existing state, it preserves the previous state as: terraform.tfstate.backup
 
 Every input variable used in terraform.tfvars must be declared in a variable block, usually inside variables.tf.
+
+
+How does Terraform uniquely identify resources when multiple resources have the same local name?
+Answer:
+Terraform identifies a resource using the combination of its resource type and resource name.
+Syntax:
+resource_type.resource_name
+
+Example:
+resource "aws_s3_bucket" "terraform_state" {}
+resource "aws_s3_bucket_versioning" "terraform_state" {}
+resource "aws_s3_bucket_public_access_block" "terraform_state" {}
+All three resources have the same local name, terraform_state, but their resource types are different. Therefore, Terraform treats them as separate resources
