@@ -13,3 +13,14 @@ variable "common_tags" {
   type = map(string)
   default = {}
 }
+
+
+# subnets
+variable "subnets" {
+  description = "Subnet configuration"
+   type = map(object({
+    cidr_block        = string
+    availability_zone = string
+    tier              = string
+   }))
+}

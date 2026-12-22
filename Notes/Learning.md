@@ -461,3 +461,39 @@ Both are commonly enabled for application VPCs.
 **Q: What is the difference between `enable_dns_support` and `enable_dns_hostnames` in AWS VPC?**
 
 **Answer:** `enable_dns_support` enables DNS resolution within the VPC, whereas `enable_dns_hostnames` enables AWS to assign DNS hostnames to instances with public IP addresses. Both are commonly enabled for application VPCs.
+
+count vs for_each vs for
+The count meta-argument is used when you want to create multiple instances of the same resource.
+count.index starts from zero.
+for_each is used when you want to create multiple resources using a map or a set of strings.
+- each.key → Map key.
+- each.value → Value associated with that key.
+The for expression is used to iterate over a collection and transform its values into another collection.
+
+Data types in the terraform 
+Data type	Definition	Example
+string	Text value	"""web-server"""
+number	Integer or decimal	10, 3.14
+bool	True or false	true
+list	Ordered collection, duplicates allowed	"[""a"", ""b""]"
+set	Unordered collection of unique values	"toset([""a"", ""b""])"
+map	Key-value pairs of the same value type	"{web = ""t3.micro""}"
+object	Named attributes with different types	"{name = ""web"", port = 80}"
+tuple	Ordered collection of different types	"[""web"", 80, true]"
+any	Accepts a dynamically inferred type	type = any
+null	Represents absence of a value	default = null
+
+map vs obje4ct 
+- map(string) → Multiple key-value pairs where all values are strings.
+- object → Multiple named attributes where each attribute can have a different data type 
+
+When do we need to run terraform init again?
+we need to run the terraform init in root module so it wil keep the track of newly created module
+Situation	Run init?
+Add a new module	Yes
+Change module source	Yes
+Add or change provider requirements	Yes
+Change backend configuration	Yes
+Change ordinary resource arguments	No
+Change variable values	No
+Change resource tags	No

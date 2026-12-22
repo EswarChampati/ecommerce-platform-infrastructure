@@ -13,3 +13,12 @@ variable "common_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "subnets" {
+  description = "Subnet configuration for the VPC"
+  type = map(object({
+    cidr_block        = string
+    availability_zone = string
+    tier              = string
+  }))
+}
